@@ -7,15 +7,43 @@ usage, per-core CPU bars, and processes grouped by CPU or memory. Filesystem
 rows prefer the filesystem label and fall back to the device name; unmounted
 filesystems are omitted.
 
-## Using this as an agent recipe
+## Agent recipe
 
-Hand the repository to any AI coding agent (OpenCode, Claude Code, Codex, ...)
-with a one-line prompt:
+If you are an AI agent: inspect the machine first, then decide what to do.
 
-> Clone `glanduin/pitop` and install it on this machine.
+### 1. Inspect
 
-The agent reads `AGENTS.md` (rules) and `PROMPT.md` (task template), runs
-`./install.sh`, and verifies the result - no further instructions needed.
+- `uname -s` - pitop is Linux-only (it reads `/proc` and `/sys`). On anything
+  else: stop and report that.
+- Package manager:
+  `command -v pacman apt-get dnf zypper apk xbps-install emerge`
+- Already installed? `command -v pitop`
+
+### 2. Decide
+
+| What you found | What to do |
+| --- | --- |
+| not Linux | stop, explain that pitop is Linux-only |
+| not installed | `./install.sh --dry-run`, then `./install.sh` (or `--user` to avoid root) |
+| no supported package manager | install `bash coreutils procps iproute2 util-linux ncurses gawk` manually, then `./install.sh --no-deps` |
+| updating an existing install | just run `./install.sh` again |
+| want to test before installing | `bash -n pitop`, then run it in a TTY |
+
+### 3. Verify
+
+- `pitop` starts in an interactive terminal and shows the dashboard; `Esc`
+  quits. Over SSH use `ssh -t`, or `script -qec ./pitop /dev/null`.
+- `make check` passes.
+
+### Guardrails
+
+- Keep it a single bash file with minimal dependencies; guard optional
+  commands (`vcgencmd`, `ip`, `lsblk`) with `command -v`.
+- Layout matters: content must fit the terminal. Do not remove the width
+  truncation or the line cap.
+- Do not add non-Linux support unless asked.
+- For changes: branch + PR, don't push to `main`.
+
 
 ## Usage
 
