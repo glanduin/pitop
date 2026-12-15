@@ -7,6 +7,16 @@ usage, per-core CPU bars, and processes grouped by CPU or memory. Filesystem
 rows prefer the filesystem label and fall back to the device name; unmounted
 filesystems are omitted.
 
+## Using this as an agent recipe
+
+Hand the repository to any AI coding agent (OpenCode, Claude Code, Codex, ...)
+with a one-line prompt:
+
+> Clone `glanduin/pitop` and install it on this machine.
+
+The agent reads `AGENTS.md` (rules) and `PROMPT.md` (task template), runs
+`./install.sh`, and verifies the result - no further instructions needed.
+
 ## Usage
 
 ```sh
