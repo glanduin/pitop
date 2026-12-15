@@ -17,8 +17,22 @@ An interactive PTY is required; over SSH use `ssh -t`. Set `NO_COLOR=1` for
 monochrome output. ANSI escape sequences are used automatically when terminfo
 is unavailable. Press `c` / `m` to change process grouping, and `Esc` to quit.
 
-## Install
+## Install (any Linux distribution)
+
+The installer detects your distribution's package manager, installs the
+runtime dependencies from that distribution's own repositories, and installs
+`pitop`:
 
 ```sh
-sudo install -m 755 -o root -g root pitop /usr/local/bin/pitop
+./install.sh            # system-wide to /usr/local (uses sudo if needed)
+./install.sh --user     # to ~/.local/bin, no root
+./install.sh --dry-run  # show what would happen
+```
+
+Or with make:
+
+```sh
+make install         # PREFIX=/usr/local by default
+make install-user    # no root
+make deps            # dependencies only
 ```
